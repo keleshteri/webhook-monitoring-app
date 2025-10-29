@@ -255,10 +255,14 @@ function detectService(headers, body) {
     return { name: "Stripe", icon: "💳", color: "#635BFF" };
   }
 
-  // Auth0
+  // Auth0 - multiple detection methods
   if (
     headers["auth0-webhook-signature"] ||
-    headers["user-agent"]?.includes("Auth0")
+    headers["user-agent"]?.includes("Auth0") ||
+    body?.source?.includes("auth0") ||
+    body?.source?.includes("urn:auth0") ||
+    (headers["authorization"]?.includes("Bearer") &&
+      body?.data?.type === "user.updated")
   ) {
     return { name: "Auth0", icon: "🔐", color: "#EB5424" };
   }
